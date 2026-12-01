@@ -30,7 +30,12 @@ function readCart() {
 }
 
 export default function App() {
-  const [language, setLanguageState] = useState(() => localStorage.getItem('petit-voeu-language') || 'uk')
+  // A ?lang=uk|en|fr link opens the site in that language (used by the portfolio).
+  const [language, setLanguageState] = useState(() => {
+    const fromLink = new URLSearchParams(window.location.search).get('lang')
+    if (['uk', 'en', 'fr'].includes(fromLink)) return fromLink
+    return localStorage.getItem('petit-voeu-language') || 'uk'
+  })
   const [cart, setCart] = useState(readCart)
   const [cartOpen, setCartOpen] = useState(false)
   const location = useLocation()
